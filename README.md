@@ -14,6 +14,7 @@ Le projet est découpé en deux parties :
 - Calcul de la position actuelle d'un satellite : latitude, longitude et altitude
 - Affichage de la position de l'ISS et de la station spatiale chinoise Tiangong
 - Mise en cache des données orbitales : le fichier n'est retéléchargé que s'il a plus d'un jour
+- Prédiction des passages de l'ISS au-dessus de Rodez sur les 24 prochaines heures (lever, culmination et coucher)
 
 ## Comment ça marche ?
 
@@ -22,6 +23,8 @@ Un **TLE** (*Two-Line Element*) est un format qui décrit l'orbite d'un satellit
 À partir d'un TLE, la librairie [Skyfield](https://rhodesmill.org/skyfield/) utilise le modèle de propagation **SGP4** pour calculer la position du satellite à n'importe quel instant, puis la convertit en coordonnées géographiques.
 
 Les TLE perdent en précision avec le temps (frottement atmosphérique, manœuvres de correction d'orbite), mais CelesTrak limite les téléchargements trop fréquents. Le programme utilise donc un cache : les données sont stockées localement et ne sont retéléchargées que lorsqu'elles ont plus d'un jour.
+
+Pour prédire les passages, le programme cherche les instants où le satellite franchit 10° de hauteur au-dessus de l'horizon (en dessous, il est généralement masqué par le relief ou les bâtiments). Chaque passage est décrit par trois instants : le lever, la culmination (point le plus haut dans le ciel) et le coucher. Les passages incomplets au début ou à la fin de la période de recherche sont ignorés.
 
 ## Technologies
 
@@ -37,7 +40,7 @@ satellite-tracker/
 ├── serveur/
 │   ├── tracker/
 │   │   ├── donnees.py      # récupération des TLE et affichage des positions
-│   │   ├── calculs.py      # calcul de la position d'un satellite
+│   │   ├── calculs.py      # calcul des positions et des passages
 │   │   └── api.py
 │   ├── tests/
 │   └── requirements.txt
@@ -93,6 +96,16 @@ Longitude : 159.71
 Altitude : 385.65 km
 ```
 
+```
+Passages de l'ISS au-dessus de Rodez (24 h, heure UTC) :
+Lever 12:00 | Culmination 12:03 | Coucher 12:05
+Lever 13:36 | Culmination 13:39 | Coucher 13:43
+Lever 15:14 | Culmination 15:17 | Coucher 15:19
+Lever 16:51 | Culmination 16:54 | Coucher 16:57
+Lever 18:28 | Culmination 18:31 | Coucher 18:34
+Lever 20:06 | Culmination 20:07 | Coucher 20:09
+```
+
 ## Tests
 
 Depuis le dossier `serveur/`, avec l'environnement virtuel activé :
@@ -101,14 +114,14 @@ Depuis le dossier `serveur/`, avec l'environnement virtuel activé :
 python -m pytest
 ```
 
-Les tests vérifient notamment la cohérence physique des positions calculées : par exemple, la latitude de l'ISS ne peut pas dépasser l'inclinaison de son orbite (≈ 51,6°).
+Les tests vérifient la cohérence physique des positions calculées (par exemple, la latitude de l'ISS ne peut pas dépasser l'inclinaison de son orbite, ≈ 51,6°) ainsi que le regroupement des événements en passages, y compris les cas limites.
 
 ## Feuille de route
 
 - [x] Récupération des TLE et calcul de la position des stations spatiales
 - [x] Mise en cache des données 
 - [x] Tests unitaires (pytest)
-- [ ] Prédiction des passages visibles au-dessus d'un lieu donné
+- [x] Prédiction des passages visibles au-dessus d'un lieu donné
 - [ ] API REST avec FastAPI
 - [ ] Client JavaFX : liste des satellites
 - [ ] Carte du monde avec positions en temps réel
