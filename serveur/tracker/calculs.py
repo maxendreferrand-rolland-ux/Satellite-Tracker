@@ -15,3 +15,21 @@ def calculer_position(satellite, instant):
 def trouver_evenements(satellite, debut, fin):
     observateur = wgs84.latlon(LATITUDE_RODEZ, LONGITUDE_RODEZ)
     return satellite.find_events(observateur, debut, fin, HAUTEUR_MINIMALE_DEGRES)
+
+def regrouper_passages(instants, evenements):
+    passages = []
+    passage = None
+
+    for instant, evenement in zip(instants, evenements):
+        if evenement == 0:
+            passage = {"lever": instant}
+        elif evenement == 1:
+            if passage is not None: 
+                passage["culmination"] = instant
+        elif evenement == 2:
+            if passage is not None:
+                passage["coucher"] = instant
+                passages.append(passage)
+                passage = None
+
+    return passages

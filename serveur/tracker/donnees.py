@@ -1,5 +1,5 @@
 from skyfield.api import load
-from tracker.calculs import calculer_position, trouver_evenements
+from tracker.calculs import calculer_position, trouver_evenements, regrouper_passages
 
 URL_STATIONS = "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle"
 
@@ -41,6 +41,11 @@ if __name__ == "__main__":
         afficher_position(satellite)
     print("\nPassages de l'ISS au-dessus de Rodez (24 h) :")
     instants, evenements = trouver_evenements(iss, maintenant, maintenant + 1)
-    NOMS_EVENEMENTS = ["lever", "culmination", "coucher"]
-    for instant, evenement in zip(instants, evenements):
-        print(instant.utc_strftime("%d/%m %H:%M"), NOMS_EVENEMENTS[evenement])
+    passages = regrouper_passages(instants, evenements)
+    print("\nPassages de l'ISS au-dessus de Rodez (24 h, heure UTC) :")
+    for passage in passages:
+        print(
+            "Lever", passage["lever"].utc_strftime("%H:%M"),
+            "| Culmination", passage["culmination"].utc_strftime("%H:%M"),
+            "| Coucher", passage["coucher"].utc_strftime("%H:%M"),
+        )
