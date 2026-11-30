@@ -7,8 +7,6 @@ AGE_MAX_JOURS = 1
 
 NOM_FICHIER = "stations.tle"
 
-maintenant = load.timescale().now()
-
 
 def charger_satellites():
     if not load.exists(NOM_FICHIER) or load.days_old(NOM_FICHIER) > AGE_MAX_JOURS:
@@ -39,7 +37,7 @@ if __name__ == "__main__":
     liste = [iss, tian]
     for satellite in liste : 
         afficher_position(satellite)
-    print("\nPassages de l'ISS au-dessus de Rodez (24 h) :")
+    maintenant = load.timescale().now()
     instants, evenements = trouver_evenements(iss, maintenant, maintenant + 1)
     passages = regrouper_passages(instants, evenements)
     print("\nPassages de l'ISS au-dessus de Rodez (24 h, heure UTC) :")

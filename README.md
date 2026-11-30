@@ -86,6 +86,7 @@ python -m tracker.donnees
 Exemple de sortie :
 
 ```
+ISS (ZARYA)
 Latitude : 50.97
 Longitude : 58.23
 Altitude : 426.65 km
@@ -122,6 +123,7 @@ Les tests vérifient la cohérence physique des positions calculées (par exempl
 - [x] Mise en cache des données 
 - [x] Tests unitaires (pytest)
 - [x] Prédiction des passages visibles au-dessus d'un lieu donné
+- [ ] Visibilité des passages à l'œil nu et affichage en heure française
 - [ ] API REST avec FastAPI
 - [ ] Client JavaFX : liste des satellites
 - [ ] Carte du monde avec positions en temps réel
