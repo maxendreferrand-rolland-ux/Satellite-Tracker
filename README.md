@@ -1,4 +1,4 @@
-# 🛰️ Satellite Tracker
+# Satellite Tracker
 
 Suivi en temps réel des stations spatiales à partir de données orbitales réelles.
 
@@ -6,7 +6,7 @@ Le projet est découpé en deux parties :
 - **un serveur Python** qui récupère les données orbitales et calcule la position des satellites
 - **un client Java (JavaFX)** qui affichera les satellites sur une carte du monde *(à venir)*
 
-> 🚧 Projet en cours de développement
+> Projet en cours de développement
 
 ## Fonctionnalités actuelles
 
@@ -14,7 +14,7 @@ Le projet est découpé en deux parties :
 - Calcul de la position actuelle d'un satellite : latitude, longitude et altitude
 - Affichage de la position de l'ISS et de la station spatiale chinoise Tiangong
 - Mise en cache des données orbitales : le fichier n'est retéléchargé que s'il a plus d'un jour
-- Prédiction des passages de l'ISS au-dessus de Rodez sur les 24 prochaines heures (lever, culmination et coucher)
+- - Prédiction des passages de l'ISS au-dessus de Rodez sur les 24 prochaines heures (lever, culmination et coucher), en heure française
 
 ## Comment ça marche ?
 
