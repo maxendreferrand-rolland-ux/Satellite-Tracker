@@ -1,13 +1,17 @@
 import pytest
 from skyfield.api import load
-from tracker.donnees import charger_satellites
-from tracker.calculs import calculer_position, regrouper_passages
+from tracker.donnees import charger_satellites, charger_ephemerides
+from tracker.calculs import calculer_position, regrouper_passages, hauteur_soleil, fait_nuit
 
 @pytest.fixture
 def position_iss():
     iss = charger_satellites()["ISS (ZARYA)"]
     maintenant = load.timescale().now()
     return calculer_position(iss, maintenant)
+
+@pytest.fixture
+def ephemerides():
+    return charger_ephemerides()
 
 
 def test_charger_satellites_contient_iss():
@@ -49,3 +53,17 @@ def test_regrouper_ignore_passages_incomplets():
     passages = regrouper_passages(instants, evenements)
 
     assert len(passages) == 1
+
+def test_soleil_haut_a_midi_en_ete(ephemerides):
+    instant = load.timescale().utc(2026, 6, 21, 12, 0)
+    hauteur = hauteur_soleil(ephemerides,instant)
+    assert hauteur > 60
+
+def test_ne_fait_pas_nuit_a_midi(ephemerides):
+    instant = load.timescale().utc(2026, 6, 21, 12, 0)
+    assert not fait_nuit(ephemerides, instant)
+     
+
+def test_fait_nuit_a_minuit_en_hiver(ephemerides):
+    instant = load.timescale().utc(2026, 12, 21, 0, 0)
+    assert fait_nuit(ephemerides, instant)

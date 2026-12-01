@@ -34,6 +34,9 @@ def afficher_position(satellite):
     print("Longitude :", round(longitude, 2))
     print("Altitude :", round(altitude, 2), "km")
 
+def charger_ephemerides():
+    return load("de421.bsp")
+
 
 
 if __name__ == "__main__":
@@ -53,3 +56,4 @@ if __name__ == "__main__":
             "| Culmination", formater_heure(passage["culmination"]),
             "| Coucher", formater_heure(passage["coucher"]),
         )
+    

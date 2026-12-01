@@ -6,6 +6,7 @@ __pycache__/
 
 # donnees telechargees
 *.tle
+*.bsp
 
 # java / maven
 client/target/
