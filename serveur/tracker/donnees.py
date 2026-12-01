@@ -1,3 +1,4 @@
+from zoneinfo import ZoneInfo
 from skyfield.api import load
 from tracker.calculs import calculer_position, trouver_evenements, regrouper_passages
 
@@ -7,6 +8,11 @@ AGE_MAX_JOURS = 1
 
 NOM_FICHIER = "stations.tle"
 
+FUSEAU_FRANCE = ZoneInfo("Europe/Paris")
+
+def formater_heure(instant):
+    date_locale = instant.astimezone(FUSEAU_FRANCE)
+    return date_locale.strftime("%d/%m %H:%M")
 
 def charger_satellites():
     if not load.exists(NOM_FICHIER) or load.days_old(NOM_FICHIER) > AGE_MAX_JOURS:
@@ -40,10 +46,10 @@ if __name__ == "__main__":
     maintenant = load.timescale().now()
     instants, evenements = trouver_evenements(iss, maintenant, maintenant + 1)
     passages = regrouper_passages(instants, evenements)
-    print("\nPassages de l'ISS au-dessus de Rodez (24 h, heure UTC) :")
+    print("\nPassages de l'ISS au-dessus de Rodez (24 h, heure française) :")
     for passage in passages:
         print(
-            "Lever", passage["lever"].utc_strftime("%H:%M"),
-            "| Culmination", passage["culmination"].utc_strftime("%H:%M"),
-            "| Coucher", passage["coucher"].utc_strftime("%H:%M"),
+            "Lever", formater_heure(passage["lever"]),
+            "| Culmination", formater_heure(passage["culmination"]),
+            "| Coucher", formater_heure(passage["coucher"]),
         )
